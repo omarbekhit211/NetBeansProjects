@@ -4,7 +4,7 @@ public class HashTable {
     Integer[] arr;
     //if i write its equation as every thing in start is 0 or null and when i called it are it will calc or in the first start only,so it is uncorrect answer??
     double loadfactor ;
-    public enum collision_way {LinearProbing(), QuadraticProbing(),DoubleHashing()}
+    public enum collision_way {LinearProbing(), QuadraticProbing(),DoubleHashing(),Chaining()}
     private collision_way saved;
 
 
@@ -48,6 +48,11 @@ public class HashTable {
                         }
                         arr[doubleH] = val;
                     }
+                    //Chaining
+                    else if(saved.equals(collision_way.Chaining)) {
+                        LinkedList[] ll = new LinkedList[arr.length];
+                        ll[index] = new LinkedList();
+                    }
                 }
             }
             //In Search, it should search till it found empty slot then it not exist on HT
@@ -78,6 +83,12 @@ public class HashTable {
                     if(isEmptySlot(d)) {return index = d;}
                 }
                 return -1;
+            }
+            public void chaining(int index){
+                LinkedList[] ll =  new LinkedList[arr.length];
+                arr[index] = val;
+
+
             }
             public void Traversing(){
                 for(int i = 0 ; i<arr.length; i++){
