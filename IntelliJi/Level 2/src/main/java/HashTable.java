@@ -2,6 +2,7 @@ package DS;
 public class HashTable {
     //Open Adressing
     Integer[] arr;
+    public LinkedList[] ll;
     //if i write its equation as every thing in start is 0 or null and when i called it are it will calc or in the first start only,so it is uncorrect answer??
     double loadfactor ;
     public enum collision_way {LinearProbing(), QuadraticProbing(),DoubleHashing(),Chaining()}
@@ -10,6 +11,8 @@ public class HashTable {
 
         public HashTable(int size,collision_way type){
             arr = new Integer[size];
+            ll =new LinkedList[arr.length];
+
             saved = type;
         }
             public boolean isEmptySlot(int index){
@@ -21,6 +24,11 @@ public class HashTable {
                 //if full condition
                 // if is empty add if  not add and make openAddressing
                 int index = val % arr.length;
+                //Chaining
+                    if(saved.equals(collision_way.Chaining)) {
+                    chaining(index, val);
+                    return;
+                }
                 if (isEmptySlot(index)) {
                     arr[index] = val;
                 }
@@ -47,11 +55,6 @@ public class HashTable {
                             System.out.println("The Slots is Full");return ;
                         }
                         arr[doubleH] = val;
-                    }
-                    //Chaining
-                    else if(saved.equals(collision_way.Chaining)) {
-                        LinkedList[] ll = new LinkedList[arr.length];
-                        ll[index] = new LinkedList();
                     }
                 }
             }
@@ -84,10 +87,20 @@ public class HashTable {
                 }
                 return -1;
             }
-            public void chaining(int index){
-                LinkedList[] ll =  new LinkedList[arr.length];
-                arr[index] = val;
+            public void chaining(int index, int val){
+                if(ll[index] ==null){
+                LinkedList l = new LinkedList();
+                    ll[index] = l;
+                    l.insert_AtEnd(new Node(val));
+                    return;
+                }
 
+                ll[index].insert_AtEnd(new Node(val));
+            }
+            public void getchainingLL(){
+                for(int i =0; i<arr.length;i++){
+                    ll[i].displayAll();
+                }
 
             }
             public void Traversing(){
