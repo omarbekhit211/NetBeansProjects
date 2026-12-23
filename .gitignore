@@ -1,0 +1,7 @@
+# Project exclude paths
+/mavenproject1/target/
+/mavenproject2/target/
+/mavenproject3/target/
+/mavenproject4/target/
+/out/
+/Test/target/
